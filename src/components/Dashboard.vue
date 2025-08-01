@@ -6,7 +6,7 @@ const userStore = useUserStore();
 
 <template>
   <v-container>
-    <v-row>
+    <v-row class="pa-4">
       <h1>Dashboard</h1>
       <p v-if="userStore.isAuthenticated">
         Welcome, {{ userStore.user.name }} ({{ userStore.userInitials }})

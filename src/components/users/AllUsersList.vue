@@ -8,14 +8,20 @@ const handleAllUsers = async () => {
 </script>
 
 <template>
-  <div>
-    <button @click="handleAllUsers" :disabled="userStore.isLoading">
-      {{ userStore.isLoading ? "Logging in..." : "AllUsers" }}
-    </button>
-    <ul>
-      <li v-for="user in userStore.users">
+  <v-container>
+    <v-btn
+      @click="handleAllUsers"
+      :disabled="userStore.isLoading"
+      class="rounded"
+    >
+      {{ userStore.isLoading ? "Logging in..." : "Click to update users" }}
+      ({{ userStore.users.length }})
+    </v-btn>
+    <v-divider></v-divider>
+    <v-list>
+      <v-list-item v-for="user in userStore.users" :key="user.id">
         {{ user.name }}
-      </li>
-    </ul>
-  </div>
+      </v-list-item>
+    </v-list>
+  </v-container>
 </template>

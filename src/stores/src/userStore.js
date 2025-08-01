@@ -79,7 +79,7 @@ export const useUserStore = defineStore(
       isLoading.value = true;
       try {
         const response = await axios.get("http://localhost:5001/all");
-
+        console.log(response.data.users);
         if (response.data.users) {
           users.value = [...response.data.users];
         }
